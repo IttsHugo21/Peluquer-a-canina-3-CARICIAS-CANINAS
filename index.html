@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caricias Caninas - Peluquería Canina en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #2d3748;
+            color: white;
+            padding: 1rem;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Banner de Cookies -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p class="text-sm m-2">Utilizamos cookies propias y de terceros para mejorar su experiencia. Al continuar navegando, acepta nuestra política de cookies.</p>
+        <div>
+            <button onclick="closeCookies()" class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded text-sm font-bold mr-2">Aceptar</button>
+            <button onclick="showLegal('cookies')" class="underline text-sm">Más información</button>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-paw text-blue-500 text-3xl"></i>
+                <span class="text-2xl font-bold text-gray-800 tracking-tight">CARICIAS CANINAS</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#inicio" class="hover:text-blue-500 transition">Inicio</a>
+                <a href="#servicios" class="hover:text-blue-500 transition">Servicios</a>
+                <a href="#contacto" class="hover:text-blue-500 transition">Contacto</a>
+                <a href="tel:667792564" class="text-blue-600 font-bold"><i class="fas fa-phone mr-2"></i>667 79 25 64</a>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4 border-t">
+            <a href="#inicio" class="block py-2">Inicio</a>
+            <a href="#servicios" class="block py-2">Servicios</a>
+            <a href="#contacto" class="block py-2">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="inicio" class="hero-gradient py-16 md:py-24 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 space-y-6">
+                <div class="inline-block bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest">
+                    Peluquería Canina en Zaragoza
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                    Mimos y estilo para tu mejor amigo.
+                </h1>
+                <p class="text-lg text-gray-600 max-w-lg">
+                    En Caricias Caninas nos apasiona el cuidado de las mascotas. Ofrecemos un servicio profesional con todo el cariño que tu perro se merece.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="https://wa.me/34667792564" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-center shadow-lg hover:bg-blue-700 transition">
+                        Reservar Cita
+                    </a>
+                    <a href="#servicios" class="bg-white text-blue-600 border border-blue-200 px-8 py-4 rounded-xl font-bold text-center hover:bg-blue-50 transition">
+                        Ver Servicios
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4 pt-4">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="font-semibold text-gray-700">4.6/5 en Google Maps (11 reseñas)</span>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0 relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl rotate-2">
+                    <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Perro en peluquería" class="w-full">
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden lg:block">
+                    <p class="text-blue-600 font-bold text-xl">100%</p>
+                    <p class="text-gray-500 text-sm">Cuidado con amor</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Info Rápida -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex items-center p-6 bg-blue-50 rounded-2xl">
+                <div class="bg-blue-500 p-4 rounded-full text-white mr-4">
+                    <i class="fas fa-map-marker-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold">Ubicación</h3>
+                    <p class="text-sm text-gray-600">C. de Leopoldo Romeo, 13, Zaragoza</p>
+                </div>
+            </div>
+            <div class="flex items-center p-6 bg-green-50 rounded-2xl">
+                <div class="bg-green-500 p-4 rounded-full text-white mr-4">
+                    <i class="fas fa-clock text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold">Horario</h3>
+                    <p class="text-sm text-gray-600">Lunes a Viernes (Consultar cita)</p>
+                </div>
+            </div>
+            <div class="flex items-center p-6 bg-purple-50 rounded-2xl">
+                <div class="bg-purple-500 p-4 rounded-full text-white mr-4">
+                    <i class="fas fa-phone-alt text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold">Contacto</h3>
+                    <p class="text-sm text-gray-600">667 79 25 64</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900">Nuestros Servicios</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fas fa-cut text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Corte de Raza</h3>
+                    <p class="text-gray-600 text-sm">Especialistas en cortes específicos según el estándar de cada raza y estilo libre.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-yellow-100 text-yellow-600 flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fas fa-bath text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Baño Terapéutico</h3>
+                    <p class="text-gray-600 text-sm">Uso de champús de alta gama adaptados al tipo de piel y pelaje de tu mascota.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fas fa-hand-sparkles text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Higiene Completa</h3>
+                    <p class="text-gray-600 text-sm">Vaciado de glándulas, limpieza de oídos y corte de uñas incluido en cada sesión.</p>
+                </div>
+                <!-- Servicio 4 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 flex items-center justify-center rounded-2xl mb-6">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Desenredado</h3>
+                    <p class="text-gray-600 text-sm">Tratamientos específicos para nudos difíciles sin causar molestias al animal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería / CTA -->
+    <section class="py-20 bg-blue-600 text-white overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center">
+            <div class="lg:w-1/2 mb-10 lg:mb-0">
+                <h2 class="text-4xl font-bold mb-6">¿Tu mascota necesita un cambio de look?</h2>
+                <p class="text-xl mb-8 opacity-90">Estamos en el barrio de Las Fuentes, Zaragoza. Ven a visitarnos y descubre por qué nuestros clientes nos puntúan con un 4.6.</p>
+                <ul class="space-y-4">
+                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i> Trato personalizado y sin estrés</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i> Productos de primera calidad</li>
+                    <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i> Experiencia con todas las razas</li>
+                </ul>
+            </div>
+            <div class="lg:w-1/2 flex justify-center">
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1591768793355-74d7c8696518?auto=format&fit=crop&w=300&q=80" class="rounded-2xl shadow-lg" alt="Peluquero canino">
+                    <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=300&q=80" class="rounded-2xl shadow-lg mt-8" alt="Perro limpio">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto / Mapa -->
+    <section id="contacto" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-[3rem] shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 p-10 md:p-16">
+                    <h2 class="text-3xl font-bold mb-8">Contacta con nosotros</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-pin text-blue-500 mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-bold">Dirección</p>
+                                <p class="text-gray-600">C. de Leopoldo Romeo, 13, 50002 Zaragoza</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-blue-500 mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-bold">Teléfono / WhatsApp</p>
+                                <p class="text-gray-600">667 79 25 64</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-500 mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <p class="font-bold">Código Plus</p>
+                                <p class="text-gray-600">J4WP+MF Zaragoza</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10">
+                        <a href="https://www.google.com/maps/dir//Peluquer%C3%ADa+Canina+Caricias+Caninas,+C.+de+Leopoldo+Romeo,+13,+50002+Zaragoza" target="_blank" class="inline-block bg-gray-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-gray-800 transition">
+                            <i class="fas fa-directions mr-2"></i>Cómo llegar
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 h-[400px] lg:h-auto min-h-[400px]">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.168393524647!2d-0.8654636234033108!3d41.65215017126744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914ed7280d0d1%3A0xe67988350d778d9b!2sC.%20de%20Leopoldo%20Romeo%2C%2013%2C%2050002%20Zaragoza!5e0!3m2!1ses!2ses!4v1711280000000!5m2!1ses!2ses" 
+                        class="w-full h-full border-none" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-6">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+                <div class="flex items-center space-x-2 text-white mb-6 md:mb-0">
+                    <i class="fas fa-paw text-2xl"></i>
+                    <span class="text-xl font-bold">CARICIAS CANINAS</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <button onclick="showLegal('aviso')" class="hover:text-white">Aviso Legal</button>
+                    <button onclick="showLegal('privacidad')" class="hover:text-white">Política de Privacidad</button>
+                    <button onclick="showLegal('cookies')" class="hover:text-white">Política de Cookies</button>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-xs">
+                <p>&copy; 2024 Caricias Caninas. Todos los derechos reservados. Peluquero de mascotas en Zaragoza.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales Legales -->
+    <div id="legal-modal" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-2xl p-8 md:p-12 relative">
+            <button onclick="closeLegal()" class="absolute top-4 right-4 text-2xl text-gray-400 hover:text-gray-600">&times;</button>
+            <div id="legal-content" class="prose max-w-none text-gray-700">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="mt-8 pt-6 border-t">
+                <button onclick="closeLegal()" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function closeCookies() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        if (localStorage.getItem('cookiesAccepted')) {
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+
+        const legalTexts = {
+            aviso: `
+                <h2 class="text-2xl font-bold mb-4">Aviso Legal</h2>
+                <p class="mb-4">En cumplimiento del artículo 10 de la Ley 34/2002, del 11 de julio, de servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE), se exponen los datos identificativos del titular:</p>
+                <ul class="list-disc pl-5 mb-4">
+                    <li><strong>Titular:</strong> Caricias Caninas</li>
+                    <li><strong>Domicilio:</strong> C. de Leopoldo Romeo, 13, 50002 Zaragoza</li>
+                    <li><strong>Teléfono:</strong> 667 79 25 64</li>
+                </ul>
+                <p>El acceso y uso de este sitio web atribuye la condición de usuario, aceptando desde dicho acceso los términos de uso aquí reflejados.</p>
+            `,
+            privacidad: `
+                <h2 class="text-2xl font-bold mb-4">Política de Privacidad</h2>
+                <p class="mb-4">Responsable del tratamiento: Caricias Caninas.</p>
+                <p class="mb-4"><strong>Finalidad:</strong> Los datos que usted proporcione a través de llamadas o WhatsApp serán utilizados exclusivamente para la gestión de citas y prestación de servicios de peluquería canina.</p>
+                <p class="mb-4"><strong>Legitimación:</strong> Ejecución de un contrato o consentimiento del interesado.</p>
+                <p class="mb-4"><strong>Derechos:</strong> Podrá ejercitar sus derechos de acceso, rectificación, supresión y otros derechos legales contactando directamente con nosotros en nuestro domicilio físico o teléfono.</p>
+            `,
+            cookies: `
+                <h2 class="text-2xl font-bold mb-4">Política de Cookies</h2>
+                <p class="mb-4">Este sitio web utiliza cookies propias y de terceros para mejorar la navegación y mostrar contenido relevante.</p>
+                <h3 class="font-bold mb-2">¿Qué son las cookies?</h3>
+                <p class="mb-4">Las cookies son pequeños archivos que se almacenan en su navegador al visitar casi cualquier página web. Su utilidad es que la web sea capaz de recordar su visita cuando vuelva a navegar por esa página.</p>
+                <h3 class="font-bold mb-2">Cookies utilizadas:</h3>
+                <ul class="list-disc pl-5 mb-4">
+                    <li><strong>Técnicas:</strong> Necesarias para el funcionamiento de la web.</li>
+                    <li><strong>Análisis (Google):</strong> Para entender cómo llegan los usuarios a nuestra ficha de Google Maps.</li>
+                </ul>
+            `
+        };
+
+        function showLegal(type) {
+            document.getElementById('legal-content').innerHTML = legalTexts[type];
+            document.getElementById('legal-modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegal() {
+            document.getElementById('legal-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('legal-modal');
+            if (event.target == modal) {
+                closeLegal();
+            }
+        }
+    </script>
+</body>
+</html>
